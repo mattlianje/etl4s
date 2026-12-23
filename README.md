@@ -92,8 +92,6 @@ type Load[In, Out]      = Node[In, Out]
 
 ## Operators
 
-A handful of operators cover most pipelines:
-
 | Operator | Name | What it does |
 |----------|------|--------------|
 | `~>` | Chain | `a ~> b` - output of `a` feeds into `b` |
