@@ -52,9 +52,9 @@ pipeline.unsafeRun()
 
 ## Of note...
 
-Ultimately, these nodes and pipelines are just reifications of functions and values with a few extra niceties. Chaotic, framework-coupled ETL codebases that grow without an imposed discipline drive dev teams and data orgs to their knees.
+Ultimately, these nodes and pipelines are just reifications of functions and values with a few extra niceties. The central problem is that chaotic, framework-coupled ETL codebases that grow without an imposed discipline drive dev teams and data orgs to their knees.
 
-**etl4s** is simply a lightweight DSL to enforce discipline, type-safety, and reuse of pure functions - and see [functional ETL](https://maximebeauchemin.medium.com/functional-data-engineering-a-modern-paradigm-for-batch-data-processing-2327ec32c42a) for what it is... and could be.
+**etl4s** is merely a lightweight DSL to enforce discipline, type-safety, sensible DI, and reuse of pure functions - and see [functional ETL](https://maximebeauchemin.medium.com/functional-data-engineering-a-modern-paradigm-for-batch-data-processing-2327ec32c42a) for what it is... and could be.
 
 It works with anything (Spark, Flink, Beam, streaming, web-server dataflows, local scripts) and runs on the JVM, in the browser, or as a native binary.
 
