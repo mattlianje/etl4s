@@ -51,16 +51,6 @@ val pipeline = (getUser & getOrder) ~> combine ~> (saveDb & sendEmail)
 
 pipeline.unsafeRun()
 ```
-- `&` tuples the outputs of `getUser` and `getOrder`
-- `combine` merges the tuple into one string, sent to both `saveDb` and `sendEmail`
-- Nothing runs until `unsafeRun`
-
-Need to clean the combined data? Just add a `clean` node:
-
-```scala
-val pipeline = 
-     (getUser & getOrder) ~> combine ~> clean ~> (saveDb & sendEmail)
-```
 
 ## Why etl4s?
 
@@ -70,7 +60,7 @@ val pipeline =
 
 It works with anything (Spark, Flink, Beam, streaming, web-server dataflows, local scripts) and runs on the JVM, in the browser, or as a native binary.
 
-## Catch broken pipelines at compile time
+## Catch type errors
 **etl4s** won't let you chain together blocks that don't fit:
 ```scala
  val fiveExtract: Extract[Unit, Int]        = Extract(5)
@@ -87,7 +77,7 @@ The above will not compile with:
   |                Required: Node[Int, Any]
 ```
 
-## Build pipelines from nodes
+## Build pipelines
 **etl4s** has one building block:
 ```scala
 Node[-In, +Out]
@@ -101,7 +91,7 @@ type Transform[In, Out] = Node[In, Out]
 type Load[In, Out]      = Node[In, Out]
 ```
 
-## Wire nodes together
+## Wire nodes
 
 A handful of operators cover most pipelines:
 
@@ -115,7 +105,7 @@ A handful of operators cover most pipelines:
 | `+` | Choice | `a + b` - route an `Either` input through independent branches |
 | <code>&lt;&#124;&gt;</code> | Fallback | <code>a &lt;&#124;&gt; b</code> - if `a` throws, run `b` on the same input |
 
-## Inspect and draw a pipeline
+## Inspect pipelines
 A pipeline is an immutable value (an AST) you can look at before running it. Every Node knows its shape,
 its in/out types and its `val` name, all captured at compile time.
 
@@ -196,7 +186,7 @@ p.provide(ApiConfig("secret")).unsafeRun() /* "secret: alice" */
 
 Read more [here](https://mattlianje.github.io/etl4s/config/)
 
-## Run steps in parallel
+## Run in parallel
 Swap `&` for `&>` (or `*` for `*>`) and the branches run in parallel:
 ```scala
 /* Simulate slow IO operations (e.g: DB calls, API requests) */
@@ -236,15 +226,15 @@ val pipeline =
   (e1 &> e2 &> e3) ~> merge ~> (consoleLoad &> dbLoad)
 ```
 
-## Retry and recover from failures
+## Handle failures
 
-#### Retry with `withRetry`
+#### Retry
 ```scala
 val callFlakyApi = Node("response")
   .withRetry(maxAttempts = 3, initialDelayMs = 100)
 ```
 
-#### Recover with `onFailure`
+#### Recover
 ```scala
 val fetchUser = Node[Unit, String](_ => throw new RuntimeException("Boom!"))
   .onFailure(e => s"Error: ${e.getMessage}")
@@ -252,7 +242,7 @@ val fetchUser = Node[Unit, String](_ => throw new RuntimeException("Boom!"))
 fetchUser.unsafeRun() /* "Error: Boom!" */
 ```
 
-## Branch on conditions
+## Branch
 
 Send data down different pipelines with `If`, `ElseIf` and `Else`:
 
@@ -285,7 +275,7 @@ val logEnd   = Node { println("Done!") }
 val pipeline = logStart >> (listFiles ~> countFiles) >> logEnd
 ```
 
-## Track lineage across pipelines
+## Track lineage
 
 Attach lineage metadata to any Node, then draw how your pipelines depend on each other:
 
