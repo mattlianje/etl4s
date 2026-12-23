@@ -104,7 +104,7 @@ A handful of operators cover most pipelines:
 | <code>&lt;&#124;&gt;</code> | Fallback | <code>a &lt;&#124;&gt; b</code> - if `a` throws, run `b` on the same input |
 
 ## Introspection
-A pipeline is an immutable value (an AST) you can look at before running it. Every Node knows its shape,
+A pipeline is an immutable value (an AST) you can statically analyze. Every Node knows its shape,
 its in/out types and its `val` name, all captured at compile time.
 
 ```scala
@@ -141,7 +141,7 @@ Or write your own interpreter. Having pipelines as values also lets you:
 - Govern dataflow architecture
 - Generate docs at build time that never drift
 
-## Run on any effect
+## Effect Polymorphism
 The same pipeline can run on any effect. `.compile[F]` turns it into `In => F[Out]`:
 
 ```scala
