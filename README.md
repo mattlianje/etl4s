@@ -75,7 +75,7 @@ The above will not compile with:
   |                Required: Node[Int, Any]
 ```
 
-## Build pipelines
+## Core Concepts
 **etl4s** has one building block:
 ```scala
 Node[-In, +Out]
@@ -89,7 +89,7 @@ type Transform[In, Out] = Node[In, Out]
 type Load[In, Out]      = Node[In, Out]
 ```
 
-## Wire nodes
+## Operators
 
 A handful of operators cover most pipelines:
 
@@ -103,7 +103,7 @@ A handful of operators cover most pipelines:
 | `+` | Choice | `a + b` - route an `Either` input through independent branches |
 | <code>&lt;&#124;&gt;</code> | Fallback | <code>a &lt;&#124;&gt; b</code> - if `a` throws, run `b` on the same input |
 
-## Inspect pipelines
+## Introspection
 A pipeline is an immutable value (an AST) you can look at before running it. Every Node knows its shape,
 its in/out types and its `val` name, all captured at compile time.
 
