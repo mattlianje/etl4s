@@ -50,7 +50,7 @@ val pipeline = (getUser & getOrder) ~> combine ~> (saveDb & sendEmail)
 pipeline.unsafeRun()
 ```
 
-## Why etl4s?
+## Of note...
 
 - Ultimately, these nodes and pipelines are just reifications of functions and values with a few extra niceties.
 - Chaotic, framework-coupled ETL codebases that grow without an imposed discipline drive dev teams and data orgs to their knees.
